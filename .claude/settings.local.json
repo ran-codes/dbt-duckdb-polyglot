@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(python -c \"import os; files = [f for r,d,fs in os.walk(''.'') for f in fs if f.endswith(''.py'')]; print(f''Total Python files: {len(files)}'')\")",
+      "Bash(python -c \"import os; src_files = [f for r,d,fs in os.walk(''./dbt/adapters/duckdb'') for f in fs if f.endswith(''.py'')]; print(f''Core adapter files: {len(src_files)}''); test_files = [f for r,d,fs in os.walk(''./tests'') for f in fs if f.endswith(''.py'')]; print(f''Test files: {len(test_files)}'')\")",
+      "Bash(python -c \"import os; for root, dirs, files in os.walk(''./dbt/adapters/duckdb''): py_files = [f for f in files if f.endswith(''.py'')]; if py_files: indent = root.replace(''./dbt/adapters/duckdb'', '''').count(os.sep); print(''  ''*indent + os.path.basename(root) + f''/ ({len(py_files)} files)'')\")",
+      "Bash(python:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
